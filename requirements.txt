@@ -1,38 +1,33 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
 
-# PDF Document Processing
+# PDF processing
 pypdf
 
-# LangChain Core
+# LangChain
 langchain
 langchain-core
 langchain-community
 langchain-text-splitters
 
-# Embeddings
+# Embeddings and reranker
 sentence-transformers
 langchain-huggingface
 
-# Vector Database
+# Vector DB and sparse retrieval
 chromadb
 langchain-chroma
-
-# Hybrid Retrieval
 rank-bm25
 
-# LLM Integration
+# LLMs
 langchain-groq
 langchain-google-genai
 
-# Environment Configuration
+# Config
 python-dotenv
-
-# Application
-streamlit
-
-# Evaluation
-deepeval
 
 # Utilities
 numpy
 pandas
 scikit-learn
+pytest
