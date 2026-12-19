@@ -33,7 +33,9 @@ Instead of relying on one search method, it combines two: **dense vector search*
 | SEBI Financial Education Booklet | 73 pages | Explanatory prose about saving and investing |
 | CBIC GST Ready Reckoner (CGST rates on goods) | 94 pages | Dense tables of tariff items and rates |
 
-The two documents were chosen on purpose. Prose favours semantic search, while tables full of codes and product names favour keyword search, so together they show why hybrid search is worth building. In total, 167 pages become 961 chunks.
+The two documents were chosen for a prototype. Prose favours semantic search, while tables full of codes and product names favour keyword search, so together they show why hybrid search is worth building. In total, 167 pages become 961 chunks.
+
+Next, I will add PDF upload so users can build their own document library and query it with cited answers.
 
 **Example questions**
 
@@ -242,8 +244,6 @@ What debugging already showed: dense-only search missed keyword-style lookups th
 
 ---
 
----
-
 ## Project history
 
 ### Where the project started
@@ -304,18 +304,6 @@ After these changes, hybrid search with reranking returned the target chunk in t
 
 ---
 
-## Known limitations
-
-- Tables are extracted as plain text, so the link between a row and its section heading (for example "Schedule II - 9%") can be lost inside a chunk.
-- The GST document lists **CGST rates only**. A rate of 9% means CGST 9%. The total GST rate is not stated in the document, so the system does not claim one.
-- The free Space sleeps when idle and rebuilds the index on wake-up, which takes a few minutes.
-- The evaluation set is tiny (8 questions), and the Ragas judge is from the same model family as the answer generator.
-- A public Space spends the owner's API quota.
-- Overlapping chunks sometimes appear twice in the sources.
-- The reranker was tuned while debugging one question, so its benefit is unproven until the evaluation table is filled.
-
----
-
 ## How to improve the project
 
 **Quick wins**
@@ -324,14 +312,6 @@ After these changes, hybrid search with reranking returned the target chunk in t
 2. Remove duplicate or heavily overlapping passages before sending them to the LLM.
 3. Add a note in the UI that the GST figures are CGST rates.
 4. Add a rate limit or a simple login if the Space becomes public and popular.
-
-**Medium effort, biggest expected gain**
-
-5. **Table-aware parsing:** extract each tariff row as its own chunk and attach its section heading and rate (for example "Schedule II, 9%") as metadata. This targets the weakest part of the system.
-6. **Query routing or metadata filters:** detect whether a question is about GST or investing and search only the relevant document.
-7. Use the evaluation table to choose between rerankers, or to drop reranking if it does not help. Also try weighting BM25 higher in the fusion step.
-8. Persist the index (for example in a Hugging Face dataset repo, or ship a prebuilt index) so a restart does not trigger re-ingestion.
-9. Add the IGST and SGST documents so total-tax questions can be answered from the sources.
 
 **Longer term**
 
