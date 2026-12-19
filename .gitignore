@@ -1,0 +1,74 @@
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.python-version
+
+# ==============================
+# Virtual Environments
+# ==============================
+.venv/
+venv/
+env/
+
+# ==============================
+# IDE & Editors
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# ChromaDB & Vector Storage
+# ==============================
+storage/chroma/
+chroma_langchain_db/
+chroma.sqlite3
+
+# ==============================
+# Data
+# ==============================
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ==============================
+# Logs & Temporary Files
+# ==============================
+*.log
+logs/
+temp/
+tmp/
+
+# ==============================
+# Testing & Evaluation
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+.deep-eval/
+
+# ==============================
+# OS Files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
