@@ -242,28 +242,6 @@ What debugging already showed: dense-only search missed keyword-style lookups th
 
 ---
 
-## Deploying to Hugging Face Spaces
-
-Hugging Face Spaces no longer offers Streamlit as a native SDK, so the UI is built with Gradio. `app.py` sits in the repository root and the settings block at the top of this file configures the Space.
-
-1. Make sure `.env` is not tracked by git (`git rm --cached .env`) and rotate any key that was ever committed. Old commits still contain it.
-2. Create a new Space at huggingface.co: SDK **Gradio**, hardware **CPU basic (free)**.
-3. In the Space under **Settings -> Variables and secrets**, add secrets named exactly `GROQ_API_KEY` and `GOOGLE_API_KEY`. Do not upload `.env`.
-4. Push the code:
-   ```bash
-   git remote add space https://huggingface.co/spaces/<your-username>/<space-name>
-   git push space main
-   ```
-   When asked for a password, use a Hugging Face access token with write permission.
-5. Watch the **Logs** tab. The first start takes a few minutes: install packages, download two models, download both PDFs, build the index, then it prints "Ready".
-
-**Things to know**
-
-- The Space disk is wiped on every restart. `app.py` calls `ensure_index()` at startup, which rebuilds the index when it is empty, so a cold start repeats the ingestion.
-- A public Space spends your API quota. The app limits questions to 500 characters and runs a small queue (max 20 waiting, 2 at once). Make the Space private or add a login if it gets busy.
-- Gradio is pinned to 5.49.1 and the app has not been tested on newer major versions.
-- `requirements.txt` pins `huggingface-hub<2` (see the troubleshooting table below).
-
 ---
 
 ## Project history
