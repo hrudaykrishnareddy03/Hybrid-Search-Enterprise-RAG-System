@@ -5,11 +5,17 @@ from rank_bm25 import BM25Okapi
 from config import SPARSE_K
 
 _retriever = None
+STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for",
+    "from", "how", "in", "is", "it", "of", "on", "or", "that", "the", "to", "was",
+    "what", "when", "where", "which", "who", "why", "will", "with", "applies",
+    "apply", "applicable",
+}
 
 
 def tokenize(text):
-    return re.findall(r"\b[a-zA-Z0-9]+\b", text.lower())
-
+    words = re.findall(r"\b[a-zA-Z0-9]+\b", text.lower())
+    return [w for w in words if w not in STOPWORDS]
 
 class BM25Retriever:
     def __init__(self, chunks):

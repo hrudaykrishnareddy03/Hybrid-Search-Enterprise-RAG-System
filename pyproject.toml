@@ -1,7 +1,11 @@
 [project]
 name = "enterprise-rag-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "Hybrid search (dense + BM25) RAG system with reranking, citations and evaluation"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

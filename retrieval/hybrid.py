@@ -18,6 +18,10 @@ def hybrid_search(query, mode="hybrid", use_rerank=True, final_k=FINAL_K):
     else:
         raise ValueError(f"Unknown retrieval mode: {mode}")
 
-    if use_rerank:
-        return rerank(query, candidates, final_k)
-    return candidates[:final_k]
+    if not use_rerank:
+        return candidates[:final_k]
+
+    # Score every candidate, then blend the retrieval order with the reranker order
+    # so one weak reranker verdict cannot remove a chunk the retrieval stage ranked well.
+    reranked = rerank(query, candidates, top_k=len(candidates))
+    return reciprocal_rank_fusion([candidates, reranked], top_n=final_k)

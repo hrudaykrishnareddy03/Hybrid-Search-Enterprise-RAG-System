@@ -2,6 +2,7 @@ from config import FINAL_K
 from generation.llm import get_llm
 from generation.prompts import RAG_PROMPT
 from retrieval.hybrid import hybrid_search
+import re
 
 NOT_FOUND = "I couldn't find this in the provided documents."
 
@@ -29,6 +30,10 @@ def build_sources(docs):
         })
     return sources
 
+def clean_answer(text):
+    """Convert model-native citations like 【4†L1-L3】 into [4]."""
+    text = re.sub(r"【\s*(\d+)[^】]*】", r"[\1]", text)
+    return re.sub(r"【[^】]*】", "", text).strip()
 
 def answer_question(question, mode="hybrid", use_rerank=True, final_k=FINAL_K):
     docs = hybrid_search(question, mode=mode, use_rerank=use_rerank, final_k=final_k)
@@ -40,7 +45,7 @@ def answer_question(question, mode="hybrid", use_rerank=True, final_k=FINAL_K):
     response = get_llm().invoke(messages)
 
     return {
-        "answer": response.content,
+        "answer": clean_answer(response.content),
         "sources": build_sources(docs),
         "contexts": [d.page_content for d in docs],
     }

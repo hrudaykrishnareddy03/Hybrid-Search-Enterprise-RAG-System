@@ -4,7 +4,7 @@ import traceback
 os.environ.setdefault("ANONYMIZED_TELEMETRY", "False")  # silence Chroma telemetry
 
 import gradio as gr
-
+from config import FINAL_K
 from ingestion.pipeline import ensure_index
 from retrieval.hybrid import hybrid_search
 from generation.chain import answer_question
@@ -50,7 +50,7 @@ def format_sources(sources):
         snippet = s["snippet"].strip().replace("\n", " ")
         if len(snippet) > SNIPPET_CHARS:
             snippet = snippet[:SNIPPET_CHARS].rstrip() + "…"
-        blocks.append(f"**[{s['id']}] {name}{page}**{score}\n\n> {snippet}")
+        blocks.append(f"**[{s['id']}] {name}{page}**\n\n> {snippet}")
     return "\n\n".join(blocks)
 
 
@@ -163,8 +163,9 @@ footer { display: none !important; }
 
 /* Answer panel */
 #answer {
-    border: 1px solid #e5e7eb; border-left: 3px solid var(--accent);
-    border-radius: 4px; padding: 16px 20px; min-height: 120px;
+    border: 1px solid #e5e7eb !important;
+    border-left: 3px solid var(--accent) !important;
+    border-radius: 4px; padding: 16px 20px !important; min-height: 120px;
     font-size: 1rem; line-height: 1.7; color: #111827;
 }
 #answer p { margin: 0 0 0.7em 0; }
@@ -176,6 +177,10 @@ footer { display: none !important; }
 #sources blockquote {
     border-left: 2px solid #d1d5db; margin: 0 0 18px 0; padding: 2px 0 2px 12px;
     color: #4b5563; font-style: normal;
+}
+.chip, button.secondary {
+    border: 1px solid #d1d5db !important;
+    background: #ffffff !important;
 }
 """
 CSS = CSS.replace("__ACCENT__", ACCENT)
@@ -233,7 +238,7 @@ with gr.Blocks(title="Hybrid Search Enterprise RAG", theme=theme, css=CSS, js=FO
                     info="hybrid = dense + BM25 fused with RRF",
                 )
                 use_rerank = gr.Checkbox(value=True, label="Cross-encoder rerank")
-                final_k = gr.Slider(1, 8, value=4, step=1, label="Passages sent to the LLM")
+                final_k = gr.Slider(1, 8, value=FINAL_K, step=1, label="Passages sent to the LLM")
 
             gr.HTML('<div class="section-label">Sources</div>')
             sources = gr.Markdown(
