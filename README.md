@@ -226,8 +226,7 @@ pip install ragas        # local only, do not add it to requirements.txt
 python -m evaluation.ragas_eval
 ```
 
-**Results** (fill these in after running the two commands):
-
+**Results**
 | Method | Questions found in top 5 (of 8) |
 |---|---|
 | Dense only | to be filled |
